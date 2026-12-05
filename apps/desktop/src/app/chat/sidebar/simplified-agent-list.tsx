@@ -31,6 +31,7 @@ const NewAgentDialog = lazy(() => import('@/app/agent-settings/new-agent-dialog'
 
 interface SimplifiedAgentListProps {
   query: string
+  filtering?: boolean
   revealSession?: { key: string } | null
   agents: ReturnType<typeof useSimplifiedAgents>
   allSessions: SessionInfo[]
@@ -43,6 +44,7 @@ interface SimplifiedAgentListProps {
   onToggle: (id: string, open: boolean) => void
   onResumeSession: (id: string, row?: SessionInfo) => void
   renderSessions: (sessions: SessionInfo[], agent: SimplifiedAgent) => ReactNode
+  hasMore?: (agent: SimplifiedAgent) => boolean
 }
 
 function useOpenAgent(owner: string | null) {
